@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.poli.actividad9.controlador.FormularioControlador"
+            prefWidth="800.0" prefHeight="600.0">
+
+    <!-- CABECERA -->
+    <top>
+        <Label text="SISTEMA DE GESTIÓN DE RECETAS"
+               BorderPane.alignment="CENTER"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2E4053;">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+        </Label>
+    </top>
+
+    <!-- CONTENIDO CENTRAL -->
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtId" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Ej: 101"/>
+
+                <Label text="Descripción:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDescripcion" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Porciones:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPorciones" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Calificación:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCalificacion" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Año de Creación:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Chef / Autor:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtChef" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Categoría:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCategoria" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="¿Vegana?:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <CheckBox fx:id="chkVegana" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- BOTONES CRUD -->
+            <HBox spacing="10.0" alignment="CENTER">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Button text="Crear" fx:id="btnCrear" prefWidth="100.0"/>
+                <Button text="Actualizar" fx:id="btnActualizar" prefWidth="100.0"/>
+                <Button text="Eliminar" fx:id="btnEliminar" prefWidth="100.0"/>
+                <Button text="Listar" fx:id="btnListar" prefWidth="100.0"/>
+            </HBox>
+
+            <!-- BOTONES DE BÚSQUEDA -->
+            <HBox spacing="10.0" alignment="CENTER">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Button text="Buscar por Autor" fx:id="btnBuscarAutor" prefWidth="150.0"/>
+                <Button text="Buscar por Categoría" fx:id="btnBuscarCategoria" prefWidth="160.0"/>
+            </HBox>
+
+            <!-- TABLA DE RECETAS -->
+            <TableView fx:id="tablaRecetas" prefHeight="300.0">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50.0"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="160.0"/>
+                    <TableColumn fx:id="colAutor" text="Autor" prefWidth="120.0"/>
+                    <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="120.0"/>
+                    <TableColumn fx:id="colPorciones" text="Porciones" prefWidth="80.0"/>
+                    <TableColumn fx:id="colCalificacion" text="Calificación" prefWidth="100.0"/>
+                </columns>
+            </TableView>
+
+            <!-- SERIALIZACIÓN -->
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Button text="Guardar (Binario)" fx:id="btnSerializar"/>
+                <Button text="Cargar (Binario)" fx:id="btnDeserializar"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <Label text="Politécnico Grancolombiano - 2025"
+               BorderPane.alignment="CENTER"
+               style="-fx-font-size: 12px; -fx-text-fill: gray;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </Label>
+    </bottom>
+</BorderPane>

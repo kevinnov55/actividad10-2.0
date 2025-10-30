@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="co.edu.poli.actividad9.vista.RecetasController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+            <Label text="Gestión de Recetas" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="8" padding="10">
+            <TableView fx:id="tableRecetas" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60" />
+                    <TableColumn fx:id="colDesc" text="Descripción" prefWidth="220" />
+                    <TableColumn fx:id="colAutor" text="Autor" prefWidth="120" />
+                    <TableColumn fx:id="colPorciones" text="Porciones" prefWidth="90" />
+                    <TableColumn fx:id="colCalificacion" text="Calificación" prefWidth="90" />
+                </columns>
+            </TableView>
+
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="15" />
+                    <ColumnConstraints percentWidth="35" />
+                    <ColumnConstraints percentWidth="15" />
+                    <ColumnConstraints percentWidth="35" />
+                </columnConstraints>
+
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="tfId" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                <Label text="Descripción:" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                <TextField fx:id="tfDescripcion" GridPane.rowIndex="0" GridPane.columnIndex="3" />
+
+                <Label text="Porciones:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="tfPorciones" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                <Label text="Calificación:" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                <TextField fx:id="tfCalificacion" GridPane.rowIndex="1" GridPane.columnIndex="3" />
+
+                <Label text="Año:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="tfAnio" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                <Label text="Autor:" GridPane.rowIndex="2" GridPane.columnIndex="2" />
+                <TextField fx:id="tfAutor" GridPane.rowIndex="2" GridPane.columnIndex="3" />
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Crear" fx:id="btnCrear" onAction="#onCrear" />
+                <Button text="Actualizar" fx:id="btnActualizar" onAction="#onActualizar" />
+                <Button text="Eliminar" fx:id="btnEliminar" onAction="#onEliminar" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Serializar" fx:id="btnSerializar" onAction="#onSerializar" />
+                <Button text="Deserializar" fx:id="btnDeserializar" onAction="#onDeserializar" />
+            </HBox>
+
+            <Label fx:id="lblMensaje" textFill="-fx-text-inner-color: black;" />
+        </VBox>
+    </center>
+</BorderPane>
